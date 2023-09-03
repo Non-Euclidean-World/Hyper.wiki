@@ -4,11 +4,11 @@ Rendering spherical geometry using the exponential map (as proposed [in this pap
 </p>
 Moreover, there are problems when applying the standard way of specifying camera position (relative to the player, constant offset) -- when moving away from the origin the camera tends to "stay behind" the character.
 
-To solve this problem, a modification of this approach is used. We define two balls of radius $\pi/2$, and map each of them onto a different hyper-hemisphere. One of them is mapped using the standard exponential map, i.e. $P_1(p) = (p / d \sin(d), \cos(d))$, and the second one is mapped onto the "lower hyper-hemisphere" using the mapping given by $P_2(p) = (p / d \sin(d), -\cos(d))$, where $d = \lVert r \rVert$. In both cases $p$ is given relative to the ball's center. The decision about what mapping should be used for a ball depends on the player's position: if the player is in ball A, then ball A uses $P_1$ and B uses $P_2$, and  *vice versa* for ball B.
+To solve this problem, a modification of this approach is used. We define two balls of radius $\pi/2$, and map each of them onto a different hyper-hemisphere. One of them is mapped using the standard exponential map, i.e. $P_1(p) = (p / d \sin(d), \cos(d))$, and the second one is mapped onto the "lower hyper-hemisphere" using the mapping given by $P_2(p) = (p / d \sin(d), -\cos(d))$, where $d = \lVert p \rVert$. In both cases $p$ is given relative to the ball's center. The decision about what mapping should be used for a ball depends on the player's position: if the player is in ball A, then ball A uses $P_1$ and B uses $P_2$, and  *vice versa* for player currently being in ball B.
 
 When a game object moves out of one of the balls, it is "teleported" into the second one.
 
-Using the described approach we can render objects at the opposite pole of the hypersphere without any noticeable distortions; see below.
+Using the described approach we can render objects at the opposite pole of the hypersphere without any noticeable distortions; see below (camera pointing upward, showing objects in the opposite hyper-hemisphere).
 <p align="center">
 <img src="https://github.com/Non-Euclidean-World/Hyper/assets/54417806/8008a137-aba5-4678-bcef-41a0e474eb6e" width="500" />
 </p>
