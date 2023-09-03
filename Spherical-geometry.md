@@ -1,3 +1,4 @@
+# Spherical geometry rendering
 Rendering spherical geometry using the exponential map (as proposed [in this paper](https://link.springer.com/article/10.1007/s00371-021-02303-2)) is only feasible close to the origin. Even though the approach applies to 3D balls of radius up to $\pi$, the distortions become unacceptable when rendering objects at distances $> \pi/2$ from the origin; see below.
 <p align="center">
 <img src="https://github.com/Non-Euclidean-World/Hyper/assets/54417806/a8729704-e1c6-49ac-920c-0484c19edbdc" width="600" />
@@ -8,4 +9,4 @@ To solve this problem, a modification of this approach is used. We define two ba
 
 When a game object moves out of one of the balls, it is "teleported" into the second one.
 
-// more details to be added
+The current PoC is available on [this branch](https://github.com/Non-Euclidean-World/Hyper/tree/fix-elliptic).
