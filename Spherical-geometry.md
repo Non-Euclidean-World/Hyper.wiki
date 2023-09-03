@@ -1,4 +1,3 @@
-# Spherical geometry rendering
 Rendering spherical geometry using the exponential map (as proposed [in this paper](https://link.springer.com/article/10.1007/s00371-021-02303-2)) is only feasible close to the origin. Even though the approach applies to 3D balls of radius up to $\pi$, the distortions become unacceptable when rendering objects at distances $> \pi/2$ from the origin; see below.
 <p align="center">
 <img src="https://github.com/Non-Euclidean-World/Hyper/assets/54417806/a8729704-e1c6-49ac-920c-0484c19edbdc" width="600" />
