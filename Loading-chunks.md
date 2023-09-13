@@ -20,15 +20,25 @@ ChunkFactory.FreeVoxels - Queue of all indexes of VoxelPool that are not being u
 
 # Lifetime of a chunk
 1. Main therad checks ExistingChunks list for a chunks at a given positin that is close enought to the player. - EnqueueLoadingChunks()
+
 2. Main thread adds the position to ExistingChunks list and to ChunksToLoad queue. (We add the position to existing chunks to make sure that we don't add the same position multiple times). - EnqueueLoadingChunks()
+
 3. LoadChunks thread takes the position from the queue. It checks SavedChunks HashSet for the positin. If the position is in the HashSet we go to step 4a. Else we go to step 4b. - EnqueueLoadingChunks()
+
 4a. LoadChunks thread calls ChunkFactory which loads a voxel field from a disk. - EnqueueLoadingChunks()
+
 4b. LoadChunks thread calls ChunkFactory which creates a new voxel field. - EnqueueLoadingChunks()
+
 5. ChunkFactory takes an index from FreeVoxels queue. The chunk is loaded into VoxelPool[index]. ChunkFactory.LoadChunk() or ChunkFactory.GenerateChunk()
+
 6. The index is returned to ChunkWorker which then creates a new Chunk (without VAO) and saves it into LoadedChunks queue. - LoadChunks()
+
 7. Main thread takes the chunks from LoadedChunks and creates the VAO. It the saves it into Chunks (the list of chunks from Scene class). ResolveLoadedChunks()
+
 8. Main thread checks ExistingChunks for all chunks that are further away from the player than RenderDistance. It then removes these chunks from Chunks and from ExistingChunks. It then adds the chunk position to ChunksToSaveQueue and adds (chunks position, chunk voxel pool index) to ChunksToSaveDictionary. If the chunk was already in ChunksToSaveDictionary it replaces the old index with the new one and adds the old index to ChunkFactory.FreeVoxels. - DeleteChunks()
+
 9. SaveChunks thread takes a chunk position from ChunksToSaveQueue. It then takes the matching record from ChunksToSaveDictionary and calls ChunkFactory.SaveChunkData with the index and the chunk position. - SaveChunks()
+
 10. ChunkFactory saves the chunk to disk. If the chunk is already saved the save is overriten. What is saved is the Voxel Field in the file and the positing in the file name. ChunkFactory.SaveChunkData()
 
 
