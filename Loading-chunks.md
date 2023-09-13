@@ -29,7 +29,6 @@ ChunkFactory.FreeVoxels - Queue of all indexes of VoxelPool that are not being u
 7. Main thread takes the chunks from LoadedChunks and creates the VAO. It the saves it into Chunks (the list of chunks from Scene class). ResolveLoadedChunks()
 8. Main thread checks ExistingChunks for all chunks that are further away from the player than RenderDistance. It then removes these chunks from Chunks and from ExistingChunks. It then adds the chunk position to ChunksToSaveQueue and adds (chunks position, chunk voxel pool index) to ChunksToSaveDictionary. If the chunk was already in ChunksToSaveDictionary it replaces the old index with the new one and adds the old index to ChunkFactory.FreeVoxels. - DeleteChunks()
 9. SaveChunks thread takes a chunk position from ChunksToSaveQueue. It then takes the matching record from ChunksToSaveDictionary and calls ChunkFactory.SaveChunkData with the index and the chunk position. - SaveChunks()
-
 10. ChunkFactory saves the chunk to disk. If the chunk is already saved the save is overriten. What is saved is the Voxel Field in the file and the positing in the file name. ChunkFactory.SaveChunkData()
 
 
