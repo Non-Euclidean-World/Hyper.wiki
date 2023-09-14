@@ -8,15 +8,15 @@ Chunk worker launches 2 threads: LoadChunks and SaveChunks which are responsible
 The main thread orders these 2 threads which chunks to create and which ones to save. It also creates the creates chunks from voxels. This is done on the main thread because OpenGL does not support multithreading.
 
 # Important collections
-Chunks - The list of existing chunks that are being rendered.
-ExistingChunks - Hash set of the positions of all chunks that exist or will exist in the supposed to be loaded.
-ChunksToLoad - Queue of positions of chunks that have to be loaded.
-LoadedChunks - Queue of chunks that have been loaded.
-ChunksToSaveQueue - Queue of positions of chunks that have to be saved.
-ChunksToSaveDictionary - Dictionary of chunk positions and chunk pool indexes that have to be saved.
-SavedChunks - Hash set of all the chunks that have been saved to the disk.
-ChunkFactory.VoxelPool - Array of Voxel fields. Instead of creating new voxel fields the voxel fields from this array are edited.
-ChunkFactory.FreeVoxels - Queue of all indexes of VoxelPool that are not being used. (are not referenced in Chunks, LoadedChunks or ChunksToSave)
+* Chunks - The list of existing chunks that are being rendered.
+* ExistingChunks - Hash set of the positions of all chunks that exist or will exist in the supposed to be loaded.
+* ChunksToLoad - Queue of positions of chunks that have to be loaded.
+* LoadedChunks - Queue of chunks that have been loaded.
+* ChunksToSaveQueue - Queue of positions of chunks that have to be saved.
+* ChunksToSaveDictionary - Dictionary of chunk positions and chunk pool indexes that have to be saved.
+* SavedChunks - Hash set of all the chunks that have been saved to the disk.
+* ChunkFactory.VoxelPool - Array of Voxel fields. Instead of creating new voxel fields the voxel fields from this array are edited.
+* ChunkFactory.FreeVoxels - Queue of all indexes of VoxelPool that are not being used. (are not referenced in Chunks, LoadedChunks or ChunksToSave)
 
 # Lifetime of a chunk
 1. Main thread checks ExistingChunks list for a chunks at a given position that is close enough to the player. 
