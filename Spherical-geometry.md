@@ -13,4 +13,4 @@ Using the described approach we can render objects at the opposite pole of the h
 <img src="https://github.com/Non-Euclidean-World/Hyper/assets/54417806/8008a137-aba5-4678-bcef-41a0e474eb6e" width="500" />
 </p>
 
-The current PoC is available on [this branch](https://github.com/Non-Euclidean-World/Hyper/tree/fix-elliptic).
+The current PoC is available on [this branch](https://github.com/Non-Euclidean-World/Hyper/tree/elliptic-space).
