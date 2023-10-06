@@ -1,4 +1,4 @@
-**IMPORTANT:** Some ideas outlined below were abandoned. The current PoC is available on [spherical-space-2](https://github.com/Non-Euclidean-World/Hyper/tree/spherical-space-2) branch. This page will be updated soon.
+**IMPORTANT:** Some ideas outlined below were abandoned. This page will be updated soon.
 ## Rendering
 Rendering spherical geometry using the exponential map (as proposed [in this paper](https://link.springer.com/article/10.1007/s00371-021-02303-2)) is only feasible close to the origin. Even though the approach applies to 3D balls of radius up to $\pi$, the distortions become unacceptable when rendering objects at distances $> \pi/2$ from the origin; see below.
 <p align="center">
